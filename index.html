@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Бесплатный узбекско-русский переводчик: голос и фотографии.">
+  <title>UzRus — узбекско-русский переводчик</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand-mark">UZ<span>↔</span>RU</div><div><h1>UzRus Translator</h1><p>Узбекский → Русский</p></div><span class="free">БЕСПЛАТНО</span></header>
+    <nav class="tabs" aria-label="Режим перевода">
+      <button class="tab active" data-tab="voice">🎙 Голос</button><button class="tab" data-tab="photo">📷 Фото</button><button class="tab" data-tab="text">⌨️ Текст</button>
+    </nav>
+    <section id="voice" class="panel active">
+      <div class="mic-wrap"><button id="mic" class="mic" aria-label="Начать распознавание">🎙</button><strong id="mic-status">Нажмите, чтобы начать</strong><small>Говорите на узбекском — распознанный текст появится ниже</small></div>
+      <div class="field-head"><label for="voice-source">Распознанная речь</label><button class="link" data-clear="voice-source">Очистить</button></div>
+      <textarea id="voice-source" placeholder="Здесь появится узбекская речь…" rows="4"></textarea>
+      <button class="primary translate" data-source="voice-source" data-output="voice-result">Перевести на русский</button>
+      <div class="result"><div class="field-head"><label>Перевод</label><button class="link copy" data-copy="voice-result">Копировать</button></div><p id="voice-result" class="result-text">Перевод появится здесь.</p></div>
+    </section>
+    <section id="photo" class="panel">
+      <div class="upload" id="drop-area"><div class="upload-icon">▧</div><strong>Загрузите фотографию с текстом</strong><p>Поддерживаются JPG, PNG и фотографии с камеры</p><label class="primary file-label">Выбрать фото<input id="photo-file" type="file" accept="image/*" capture="environment"></label></div>
+      <img id="preview" alt="Предпросмотр фотографии" hidden>
+      <div id="ocr-status" class="status" aria-live="polite"></div>
+      <div class="field-head"><label for="photo-source">Распознанный узбекский текст</label><button class="link" data-clear="photo-source">Очистить</button></div>
+      <textarea id="photo-source" rows="4" placeholder="Здесь появится текст с фотографии…"></textarea>
+      <button class="primary translate" data-source="photo-source" data-output="photo-result">Перевести на русский</button>
+      <div class="result"><div class="field-head"><label>Перевод</label><button class="link copy" data-copy="photo-result">Копировать</button></div><p id="photo-result" class="result-text">Перевод появится здесь.</p></div>
+    </section>
+    <section id="text" class="panel">
+      <div class="field-head"><label for="text-source">Узбекский текст</label><button class="link" data-clear="text-source">Очистить</button></div>
+      <textarea id="text-source" rows="7" placeholder="Введите или вставьте текст на узбекском…"></textarea>
+      <button class="primary translate" data-source="text-source" data-output="text-result">Перевести на русский</button>
+      <div class="result"><div class="field-head"><label>Перевод</label><button class="link copy" data-copy="text-result">Копировать</button></div><p id="text-result" class="result-text">Перевод появится здесь.</p></div>
+    </section>
+    <footer><p>Перевод выполняется через внешний бесплатный сервис. Не отправляйте конфиденциальные данные.</p><p>История не сохраняется на сервере.</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
