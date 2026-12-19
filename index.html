@@ -17,6 +17,7 @@
       <div class="mic-wrap"><button id="mic" class="mic" aria-label="Начать распознавание">🎙</button><strong id="mic-status">Нажмите, чтобы начать</strong><small>Говорите на узбекском — распознанный текст появится ниже</small></div>
       <div class="field-head"><label for="voice-source">Распознанная речь</label><button class="link" data-clear="voice-source">Очистить</button></div>
       <textarea id="voice-source" placeholder="Здесь появится узбекская речь…" rows="4"></textarea>
+      <label class="auto-row"><input id="auto-translate" type="checkbox" checked> Автоматически переводить распознанные фразы</label>
       <button class="primary translate" data-source="voice-source" data-output="voice-result">Перевести на русский</button>
       <div class="result"><div class="field-head"><label>Перевод</label><button class="link copy" data-copy="voice-result">Копировать</button></div><p id="voice-result" class="result-text">Перевод появится здесь.</p></div>
     </section>
@@ -35,7 +36,8 @@
       <button class="primary translate" data-source="text-source" data-output="text-result">Перевести на русский</button>
       <div class="result"><div class="field-head"><label>Перевод</label><button class="link copy" data-copy="text-result">Копировать</button></div><p id="text-result" class="result-text">Перевод появится здесь.</p></div>
     </section>
-    <footer><p>Перевод выполняется через внешний бесплатный сервис. Не отправляйте конфиденциальные данные.</p><p>История не сохраняется на сервере.</p></footer>
+    <section class="history-card" aria-live="polite"><div class="field-head"><strong>История переводов</strong><button id="clear-history" class="link">Очистить историю</button></div><div id="history-list" class="history-list"><p class="empty-history">Здесь будут последние переводы.</p></div></section>
+    <footer><p>Перевод выполняется через внешний бесплатный сервис. Не отправляйте конфиденциальные данные.</p><p>История хранится только в этом браузере.</p></footer>
   </main>
   <script src="app.js"></script>
 </body></html>
